@@ -1,0 +1,92 @@
+:root{
+  --bg:#f5fbff; --card:#fff; --muted:#666; --accent:#2b9dff; --success:#2ecc71;
+  --danger:#ff5c5c; --glass: rgba(255,255,255,0.6);
+}
+
+/* --- base --- */
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Inter,Segoe UI,system-ui,Arial; background:var(--bg);
+  color:#222; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(90deg,rgba(255,255,255,0.6),transparent);box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.brand{font-weight:700}
+.controls{display:flex;gap:10px;align-items:center}
+.theme-toggle{display:flex;gap:6px;align-items:center;font-size:0.9rem}
+.small{padding:6px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+
+/* --- layout --- */
+.app-wrap{display:flex;gap:20px;padding:18px;align-items:flex-start}
+.sidebar{width:340px}
+.main{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+
+/* --- cards --- */
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(18,38,63,0.06)}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.habit-icons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.habit-pill{padding:6px 10px;border-radius:999px;background:#f0f6ff;border:1px solid rgba(43,157,255,0.08);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.habit-grid{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;padding:6px 0}
+.habit-row{display:grid;grid-template-columns:60px repeat(5,1fr);align-items:center;gap:6px;padding:4px 0}
+.day-label{font-weight:700;color:var(--muted)}
+.habit-row input[type="checkbox"]{width:18px;height:18px}
+
+/* stats */
+.habit-summary{display:flex;justify-content:space-between;margin-top:10px;padding-top:6px;border-top:1px dashed rgba(0,0,0,0.06)}
+.extra-stats label{display:flex;justify-content:space-between;gap:8px;font-size:0.9rem;margin-top:6px}
+.extra-stats input,.extra-stats textarea{width:150px;padding:6px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.extra-stats textarea{height:60px;resize:none}
+
+/* --- main cards --- */
+.points-card{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.motivation{font-style:italic;color:var(--muted);max-width:60%}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.points-card .badges .badge{padding:6px 8px;border-radius:8px;background:linear-gradient(180deg,#fff,#f5f7ff);border:1px solid rgba(0,0,0,0.04);font-weight:600}
+
+/* task form */
+.task-card{grid-column:1 / span 2}
+.task-card form .row{display:flex;gap:8px}
+.task-card input,#taskEstimate{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.task-card textarea{width:100%;height:68px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.task-card button{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+
+/* lists */
+.lists{display:flex;gap:12px;grid-column:1 / span 2}
+.list-col{flex:1}
+.list-col h4{margin:0 0 8px 0}
+.list-col ul{list-style:none;padding:0;margin:0;max-height:220px;overflow:auto}
+.list-col li{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff);margin-bottom:8px;border:1px solid rgba(0,0,0,0.03)}
+.task-info{max-width:70%}
+.task-info strong{display:block}
+.actions{display:flex;gap:8px}
+.complete-btn{background:var(--success);color:#fff;padding:6px 8px;border-radius:6px;border:none;cursor:pointer}
+.delete-btn{background:var(--danger);color:#fff;padding:6px 8px;border-radius:6px;border:none;cursor:pointer}
+
+/* timer */
+.timer{grid-column:1 / span 2;text-align:center}
+#timerDisplay{font-size:1.6rem;padding:8px 12px;border-radius:8px;background:#fff;margin-bottom:8px;display:inline-block;min-width:120px}
+
+/* journal & badges & challenges */
+.journal textarea{width:100%;height:90px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+#journalList{margin-top:8px}
+.badges-card .badges{gap:10px}
+.challenges form{display:flex;gap:8px;margin-bottom:8px}
+.challenges input{padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.challenge-item{padding:8px;border-radius:8px;background:#f7fbff;margin-bottom:8px;border:1px solid rgba(0,0,0,0.03)}
+
+/* community modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35)}
+.modal .modal-body{width:90%;max-width:720px;padding:16px;position:relative}
+.modal .small{position:absolute;right:12px;top:12px}
+
+/* responsive */
+@media (max-width:960px){
+  .main{grid-template-columns:1fr;align-items:stretch}
+  .task-card{grid-column:1}
+  .lists{flex-direction:column}
+  .sidebar{width:100%}
+}
+
+/* --- dark theme (toggle) --- */
+body.dark{background:#3d5070;color:#007797}
+body.dark .card{background:#0b1220;box-shadow:0 8px 20px rgba(2,6,23,0.6)}
+body.dark .task-card input, body.dark .task-card textarea, body.dark .extra-stats input{background:#08101a;color:#b7b788;border:1px solid rgba(255,255,255,0.03)}

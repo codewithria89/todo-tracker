@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit & To-Do Tracker — Enhanced</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">✅ Habit & To-Do Tracker</div>
+    <div class="controls">
+      <label class="theme-toggle">
+        <input id="themeToggle" type="checkbox" />
+        <span>Dark</span>
+      </label>
+      <button id="openCommunity">Community</button>
+    </div>
+  </div>
+
+  <div class="app-wrap">
+    <!-- LEFT: Habit / Habit-grid + quick stats -->
+    <aside class="sidebar">
+      <section class="habit-panel card">
+        <div class="panel-header">
+          <h3>Habit Tracker</h3>
+          <button id="addCustomHabitBtn" class="small">+ Add Habit</button>
+        </div>
+
+        <div class="habit-icons" id="habitIcons">
+          <!-- habit icon pills filled by JS -->
+        </div>
+
+        <div class="habit-grid" id="habitGrid">
+          <!-- rows for 7 days inserted by JS -->
+        </div>
+
+        <div class="habit-summary">
+          <div>Weekly Completed: <strong id="weeklyCompleted">0</strong></div>
+          <div>Points from Habits: <strong id="habitPoints">0</strong></div>
+        </div>
+
+        <div class="stats-canvas card">
+          <canvas id="weekChart" width="320" height="140"></canvas>
+        </div>
+
+        <div class="extra-stats card">
+          <label>Start weight: <input id="startWeight" /></label>
+          <label>End weight: <input id="endWeight" /></label>
+          <label>Books read: <input id="booksRead" type="number" min="0" /></label>
+          <label>Notes: <textarea id="habitNotes"></textarea></label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT: main To-Do, Journal, Badges, Challenges, Community modal -->
+    <main class="main">
+      <!-- Points & Motivation -->
+      <section class="points-card card">
+        <div class="pts-left">
+          <div>🏆 Points: <span id="points">0</span></div>
+          <div class="badges" id="badgesArea"></div>
+        </div>
+        <div class="motivation" id="motivation">Let's build momentum — add a task!</div>
+      </section>
+
+      <!-- Task input -->
+      <section class="task-card card">
+        <form id="taskForm">
+          <div class="row">
+            <input id="taskTitle" placeholder="Task title *" required />
+            <input id="taskEstimate" type="number" min="1" placeholder="Est. mins" />
+          </div>
+          <textarea id="taskDesc" placeholder="Description (optional)"></textarea>
+
+          <div class="row controls-row">
+            <select id="assignHabit">
+              <option value="">Assign to habit (optional)</option>
+            </select>
+            <button type="submit">Add Task</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Pending / Completed lists -->
+      <section class="lists card">
+        <div class="list-col">
+          <h4>Pending (<span id="pendingCount">0</span>)</h4>
+          <ul id="pendingList"></ul>
+        </div>
+        <div class="list-col">
+          <h4>Completed (<span id="completedCount">0</span>)</h4>
+          <ul id="completedList"></ul>
+        </div>
+      </section>
+
+      <!-- Task Timer -->
+      <section class="timer card">
+        <h4>Task Timer</h4>
+        <div id="timerDisplay">00:00</div>
+        <div class="row">
+          <button id="startTimer" class="small">Start</button>
+          <button id="pauseTimer" class="small">Pause</button>
+          <button id="stopTimer" class="small">Stop</button>
+        </div>
+      </section>
+
+      <!-- Journal -->
+      <section class="journal card">
+        <h4>Daily Journal</h4>
+        <div class="row">
+          <label>Mood:
+            <select id="mood">
+              <option value="😊">😊 Happy</option>
+              <option value="🙂">🙂 Okay</option>
+              <option value="😐">😐 Neutral</option>
+              <option value="😔">😔 Sad</option>
+            </select>
+          </label>
+          <button id="saveJournal" class="small">Save</button>
+        </div>
+        <textarea id="journalText" placeholder="Write your thoughts..."></textarea>
+        <div id="journalList"></div>
+      </section>
+
+      <!-- Badges & Achievements -->
+      <section class="badges-card card">
+        <h4>Badges</h4>
+        <div id="badgeList" class="badges"></div>
+      </section>
+
+      <!-- Social Challenges (local) -->
+      <section class="challenges card">
+        <h4>Social Challenges</h4>
+        <form id="challengeForm">
+          <input id="challengeName" placeholder="Challenge name (e.g., 7-Day Water)" required />
+          <input id="challengeDays" type="number" min="1" max="30" value="7" />
+          <button type="submit">Create</button>
+        </form>
+        <div id="challengeList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Community Modal (placeholder for social feed) -->
+  <div id="communityModal" class="modal">
+    <div class="modal-body card">
+      <button id="closeCommunity" class="small">Close</button>
+      <h3>Community</h3>
+      <p>This is a local demo feed. In a real app this would be a backend-powered community section.</p>
+      <div id="communityFeed"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
